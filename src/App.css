@@ -1,0 +1,259 @@
+/* --- Global Reset & Body Styles --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;}
+
+:root {
+  /* Define some variables for easy color changes */
+  --primary-color: #3f51b5; /* Indigo */
+  --secondary-color: #fc0758; /* Pink accent */
+  --text-color: #333;
+  --bg-color: #f4f7f6;
+  --header-height: 70px;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 320px;
+  min-height: 100dvh;
+  font-family: 'Arial', sans-serif;
+  line-height: 1.6;
+  color: var(--text-color);
+  background-color: var(--bg-color);
+  scroll-behavior: smooth; /* Enhances the smooth scroll behavior */
+ overflow-x: hidden;
+}
+
+/* --- Header Styling (Stays on Top) --- */
+.portfolio-header {
+  position: fixed; /* Makes the header stick to the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--header-height);
+  background-color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 5%;
+  z-index: 1000; /* Ensure it stays above other content */
+}
+
+.portfolio-header .logo {
+  font-size: 1.5em;
+  font-weight: bold;
+  color: var(--primary-color);
+}
+.portfolio-header nav {
+  /* Flex container for navigation */
+  margin-left: auto;
+}
+
+.portfolio-header nav ul {
+  list-style: none;
+  display: flex;
+  /* justify-content: flex-end; */
+position: absolute; /* Take the element out of the normal flow */
+  right: 5%; /* Align it to the right edge, matching the header's padding */
+  top: 50%; /* Center vertically */
+  transform: translateY(-50%); /* Adjust for perfect vertical center */
+}
+
+.portfolio-header nav ul li {
+
+  /* Ensure the spacing is consistently on the left of each new item */
+  margin-left: 20px;
+  
+  /* If you had margin-right: 20px; from the previous attempt, remove it. */
+}
+
+
+.portfolio-header nav ul li a {
+  text-decoration: none;
+  color: var(--text-color);
+  font-weight: 500;
+  transition: color 0.3s;
+  align-items: right;
+}
+
+.portfolio-header nav ul li a:hover {
+  color: var(--secondary-color);
+}
+
+/* --- Main Content Sections --- */
+main {
+  /* Add padding at the top to prevent content from hiding behind the fixed header */
+  padding-top: var(--header-height); 
+}
+
+.home-section, 
+.skills-section, 
+.contact-section {
+  min-height: calc(100vh - var(--header-height)); /* Makes sections almost full screen */
+  padding: 50px 5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+}
+
+/* Styling for alternating sections */
+.home-section {
+  background-color: #e8f5e9; /* Light green */
+}
+
+.skills-section {
+  background-color: #fff; 
+}
+
+.contact-section {
+  background-color: #f5f5f5;
+}
+
+.skills-section ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.skills-section li {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-weight: 600;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* --- Footer Styling --- */
+footer {
+  text-align: center;
+  padding: 20px;
+  background-color: var(--text-color);
+  color: white;
+}
+/* Add to web_portfolio/src/App.css */
+
+.contact-section h2 {
+  margin-bottom: 10px;
+}
+
+.contact-section p {
+  margin-bottom: 30px;
+}
+
+.contact-form {
+  width: 100%;
+  max-width: 500px; /* Constrain form width */
+  text-align: left;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+}
+
+.contact-form button[type="submit"] {
+  width: 100%;
+  padding: 12px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.contact-form button[type="submit"]:hover {
+  background-color: #303f9f;
+}
+
+/* Add to web_portfolio/src/App.css */
+
+.email-container {
+  display: flex;
+  align-items: center;
+  margin-top: 30px;
+  margin-bottom: 40px;
+  padding: 15px;
+  border: 1px solid var(--primary-color);
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  max-width: 450px;
+  width: 100%;
+}
+
+.email-link {
+  flex-grow: 1; /* Allows the email text to take up most of the space */
+  text-align: left;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: var(--text-color);
+  text-decoration: none;
+  overflow: hidden; /* Prevents long emails from breaking layout */
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding-right: 15px;
+}
+
+.copy-button {
+  padding: 10px 15px;
+  background-color: var(--secondary-color); /* Pink accent color */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.1s;
+  min-width: 120px; /* Ensures button size consistency */
+}
+
+.copy-button:hover {
+  background-color: #e0005a;
+}
+
+.copy-button:active {
+  transform: scale(0.98);
+}
+
+.social-links a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  text-decoration: underline;
+}
+
+
